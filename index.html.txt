@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lagompeople: Reconcile fragmented HR, payroll, and people-cost data for Swedish SMBs. No heavy migration. GDPR-first. Free Design Partner Pilot open.">
+  <title>Lagompeople — Clarity for your People Data</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'nordic-bg': '#F8FAFC',
+            'nordic-surface': '#FFFFFF',
+            'nordic-primary': '#1B365D',
+            'nordic-primary-light': '#2A4A7A',
+            'nordic-accent': '#4A777A',
+            'nordic-accent-hover': '#3D6467',
+            'nordic-text': '#1E293B',
+            'nordic-text-muted': '#64748B',
+            'nordic-border': '#E2E8F0',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          spacing: {
+            'section': '4rem',
+            'section-lg': '6rem',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+    }
+
+    *:focus-visible {
+      outline: 2px solid #4A777A;
+      outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F8FAFC; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    #application-form, #form-success {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .hidden-form {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+    .visible-form {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .step-connector::before {
+      content: '';
+      position: absolute;
+      top: 2.5rem;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #E2E8F0 50%, #E2E8F0 50%);
+      z-index: 0;
+    }
+    .step-connector:last-child::before { display: none; }
+    @media (max-width: 767px) {
+      .step-connector::before { display: none; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Navigation / Anchor Links -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-nordic-surface/80 backdrop-blur-sm border-b border-nordic-border hidden md:block" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex justify-center gap-8 text-sm font-medium text-nordic-text-muted">
+      <a href="#problem" class="hover:text-nordic-primary transition-colors">The Problem</a>
+      <a href="#approach" class="hover:text-nordic-primary transition-colors">Our Approach</a>
+      <a href="#privacy" class="hover:text-nordic-primary transition-colors">Privacy</a>
+      <a href="#pilot" class="hover:text-nordic-primary transition-colors">Free Pilot</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero" class="relative pt-20 pb-section-lg md:pt-32 md:pb-section-lg px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto text-center">
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-nordic-primary/5 border border-nordic-primary/10 text-nordic-primary text-sm font-medium mb-8 max-w-xs">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-nordic-accent opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-nordic-accent"></span>
+        </span>
+        Early-stage concept · Now accepting 1 Design Partner in Sweden
+      </div>
+
+      <!-- Headline -->
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-nordic-primary tracking-tight leading-tight mb-6 max-w-4xl mx-auto">
+        Reconcile fragmented HR, payroll &amp; people-cost data
+        <br>
+        <span class="text-nordic-accent font-normal">without heavy system migration.</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="text-lg md:text-xl text-nordic-text-muted max-w-3xl mx-auto mb-10 leading-relaxed">
+        Works alongside your existing Swedish stack — Fortnox, Visma, Teamtailor, Excel — to give Finance &amp; HR a single source of truth for headcount and costs.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <a href="#pilot" class="w-full sm:w-auto px-8 py-4 bg-nordic-primary text-white font-semibold rounded-lg hover:bg-nordic-primary-light transition-colors shadow-sm hover:shadow-md focus:ring-4 focus:ring-nordic-primary/20">
+          Apply for our Free Single-Company Pilot
+        </a>
+        <a href="#approach" class="w-full sm:w-auto px-8 py-4 bg-nordic-surface text-nordic-primary font-semibold rounded-lg border border-nordic-primary hover:bg-nordic-primary/5 transition-colors">
+          How it works
+        </a>
+      </div>
+
+      <!-- Trust Indicators -->
+      <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12 text-nordic-border/60 text-sm font-medium opacity-60">
+        <span>Integrates with</span>
+        <div class="flex items-center gap-6 font-mono text-xs tracking-wider">
+          <span>Fortnox</span>
+          <span>Visma</span>
+          <span>Teamtailor</span>
+          <span>Excel / CSV</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Problem Section -->
+  <section id="problem" class="py-section-lg bg-nordic-surface border-y border-nordic-border">
+    <div class="max-w-7xl mx-auto px-6">
+      <header class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-nordic-primary mb-4">The reconciliation gap costs you time &amp; trust</h2>
+        <p class="text-nordic-text-muted text-lg">Swedish SMBs run 3–5 systems for people data. None of them agree. You fix it in Excel — every month.</p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="p-8 rounded-xl border border-nordic-border hover:border-nordic-accent/30 transition-colors bg-nordic-bg">
+          <div class="w-12 h-12 rounded-lg bg-nordic-accent/10 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-nordic-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-nordic-text mb-2">Headcount mismatch across systems</h3>
+          <p class="text-nordic-text-muted leading-relaxed">HRIS/ATS says 42. Payroll says 39. Finance budgets for 45. No single owner of the truth.</p>
+        </article>
+
+        <article class="p-8 rounded-xl border border-nordic-border hover:border-nordic-accent/30 transition-colors bg-nordic-bg">
+          <div class="w-12 h-12 rounded-lg bg-nordic-accent/10 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-nordic-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-nordic-text mb-2">Manual Excel reconciliation</h3>
+          <p class="text-nordic-text-muted leading-relaxed">Hours every month mapping IDs, fixing start dates, chasing leavers. High effort, high error risk, zero audit trail.</p>
+        </article>
+
+        <article class="p-8 rounded-xl border border-nordic-border hover:border-nordic-accent/30 transition-colors bg-nordic-bg">
+          <div class="w-12 h-12 rounded-lg bg-nordic-accent/10 flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-nordic-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-nordic-text mb-2">Uncertainty before board meetings &amp; audits</h3>
+          <p class="text-nordic-text-muted leading-relaxed">You present the numbers. Someone asks "Why does this differ from payroll?". You don't have a clean answer.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phased Approach Section -->
+  <section id="approach" class="py-section-lg bg-nordic-bg">
+    <div class="max-w-7xl mx-auto px-6">
+      <header class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-nordic-primary mb-4">A phased path to workforce clarity</h2>
+        <p class="text-nordic-text-muted text-lg">We don't boil the ocean. We start where the pain is sharpest: data integrity. Each step unlocks the next.</p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <div class="hidden md:block absolute top-14 left-1/2 -translate-x-1/2 w-full h-8 pointer-events-none step-connector" aria-hidden="true"></div>
+
+        <!-- Step 1: Active -->
+        <article class="relative z-10 p-8 rounded-2xl border-2 border-nordic-accent bg-nordic-surface shadow-lg">
+          <div class="flex items-center justify-center mb-6">
+            <div class="w-10 h-10 rounded-full bg-nordic-accent text-white font-bold text-xl flex items-center justify-center border-4 border-nordic-surface shadow-lg">1</div>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nordic-accent/10 text-nordic-accent text-sm font-semibold mb-4">VP A — Now</div>
+          <h3 class="text-xl font-bold text-nordic-text mb-3">Data Reconciliation &amp; Integrity</h3>
+          <p class="text-nordic-text-muted mb-6 leading-relaxed">Match HR, payroll &amp; cost records. Flag discrepancies. Deliver a quality report &amp; dashboard you can trust.</p>
+          <ul class="space-y-3 text-sm text-nordic-text-muted">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-nordic-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Automated ID matching across Fortnox, Visma, Teamtailor, Excel
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-nordic-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Discrepancy report: Ghost employees, missing leavers, cost mismatches
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-nordic-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+              Live dashboard: Single source of truth for Headcount &amp; FTE
+            </li>
+          </ul>
+        </article>
+
+        <!-- Step 2: Locked -->
+        <article class="relative z-10 p-8 rounded-2xl border border-nordic-border bg-nordic-surface/50 opacity-60">
+          <div class="flex items-center justify-center mb-6">
+            <div class="w-10 h-10 rounded-full bg-nordic-border text-nordic-text-muted font-bold text-xl flex items-center justify-center border-4 border-nordic-bg relative">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nordic-border/50 text-nordic-text-muted text-sm font-semibold mb-4">VP B — Next</div>
+          <h3 class="text-xl font-bold text-nordic-text/60 mb-3">Workforce Intelligence</h3>
+          <p class="text-nordic-text-muted/60 mb-6 leading-relaxed">Headcount planning, people-cost forecasting &amp; scenario modeling — powered by clean data.</p>
+          <ul class="space-y-3 text-sm text-nordic-text-muted/60">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Budget vs Actual tracking
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Scenario builder (Hire/Freeze/Restructure)
+            </li>
+          </ul>
+          <p class="mt-6 text-xs text-nordic-text-muted/50 italic">Unlocks after VP A data quality threshold met.</p>
+        </article>
+
+        <!-- Step 3: Locked -->
+        <article class="relative z-10 p-8 rounded-2xl border border-nordic-border bg-nordic-surface/50 opacity-60">
+          <div class="flex items-center justify-center mb-6">
+            <div class="w-10 h-10 rounded-full bg-nordic-border text-nordic-text-muted font-bold text-xl flex items-center justify-center border-4 border-nordic-bg relative">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+            </div>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nordic-border/50 text-nordic-text-muted text-sm font-semibold mb-4">VP C — Future</div>
+          <h3 class="text-xl font-bold text-nordic-text/60 mb-3">Compliance &amp; Pay Equity Prep</h3>
+          <p class="text-nordic-text-muted/60 mb-6 leading-relaxed">Structured data foundation for Swedish <span class="font-medium">Lönekartläggning</span> &amp; EU Pay Transparency Directive.</p>
+          <ul class="space-y-3 text-sm text-nordic-text-muted/60">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Gender pay gap analysis-ready datasets
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Job architecture &amp; salary band mapping
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
